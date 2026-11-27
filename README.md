@@ -16,6 +16,19 @@
 
 ---
 
+## 怎么用
+
+不想折腾代码的话，直接用安装包，两步：
+
+1. 到 [Releases](https://github.com/wemebabo57-a11y/LDEFENDER/releases) 下载安装包 —— 6.3 为 [`liangdun6.3setup.exe`](https://github.com/wemebabo57-a11y/LDEFENDER/releases/download/6.3/liangdun6.3setup.exe)，6.4 为 `liangdun6.4setup.exe`。
+2. 双击安装 → 从开始菜单打开「量盾安全」。首次启动会自动联网下载病毒库（几百 MB，视网速需几分钟），之后打开即可扫描。
+
+安装包里已经带了 ClamAV 引擎，装完就能用扫描、快速查杀、实时防护等功能，**不需要装 Python，也不需要手动配病毒库**。
+
+> 想改代码或自己打包 exe，见下方[《源码运行》](#源码运行开发者)。仓库里没有 ClamAV 引擎、YARA 规则集和恶意样本哈希库，这几样都要自己下，见[《病毒库与检测规则》](#病毒库与检测规则)。
+
+---
+
 ## ⚠️ 重要：仓库目录 ≠ 程序运行目录
 
 本仓库为了**源码管理与归档清晰**，把文件按类型归入了 `src/`、`data/`、`releases/`、`docs/` 四个目录。
@@ -173,11 +186,13 @@ LDEFENDER/
 | **6.3** | [`liangdun6.3setup.exe`](https://github.com/wemebabo57-a11y/LDEFENDER/releases/download/6.3/liangdun6.3setup.exe) | 源码见 [`src/current/6.3.py`](src/current/6.3.py) |
 | **6.2** | — | 源码见 [`src/current/6.2.py`](src/current/6.2.py) |
 
-> 仓库不包含 ClamAV 二进制：一是体积过大，二是 ClamAV 以 GPL v2 授权，请从官方渠道获取。
+> 仓库不包含 ClamAV 二进制：一是体积过大，二是 ClamAV 以 GPL v2 授权，请从官方渠道获取。YARA 规则集与恶意样本哈希库同理——安装包已内置，用源码自己跑的请自行下载（见《病毒库与检测规则》）。
 
 ---
 
-## 快速开始
+## 源码运行（开发者）
+
+> 只想用软件的话，看上面的《怎么用》就够了；本节给要改代码、自己打包 exe 的人。
 
 ### 环境要求
 
@@ -194,7 +209,7 @@ pip install -r requirements.txt
 pip install -r src/legacy/requirements.txt
 ```
 
-### 2. 准备 ClamAV 引擎
+### 2. 自行下载 ClamAV 引擎
 
 从 ClamAV 官方网站下载 Windows x64 版（推荐 **1.5.2**），解压后把整个 `clamav` 目录放到主程序同级：
 
@@ -294,7 +309,8 @@ pyinstaller --onefile --windowed --name "量盾" --icon=app.ico 6.3.py
 - 量盾是一款**辅助安全工具**，不能替代专业杀毒软件
 - 实时防护依赖本地 ClamAV 引擎与病毒库，病毒库过期会显著降低检出率
 - 结束系统关键进程可能导致系统不稳定，请谨慎操作
-- 隔离沙盒仅做文件移动，不提供加密或沙箱执行环境
+- 6.3 起隔离区用 AES-GCM 加密存放样本（密钥经 DPAPI 与本机绑定），并带 HMAC 防篡改；但隔离区只是**加密封存可疑文件**，不提供沙箱执行环境，恢复前不要双击运行
+- 6.2 及更早版本的隔离区仅做文件移动，无加密
 - 导出的样本 ZIP 默认使用固定口令 `infected`（行业惯例），请勿随意分发
 - 结果中的系统关键进程可能对判定结果造成误导，请留意甄别
 
@@ -320,7 +336,7 @@ pyinstaller --onefile --windowed --name "量盾" --icon=app.ico 6.3.py
 
 ## 许可证
 
-本项目采用 **MIT License**，详见 [`LICENSE`](LICENSE)。
+本项目采用 **MIT License**，详见 [`LICENSE`](LICENSE)。6.3 主程序源码同样以 MIT 随本仓库发布（本地 `6.3\pyproject.toml` 的 `license` 字段原本误写为 `GPL-2.0-only`，已更正为 `MIT`）。
 
 > **第三方组件说明：**
 >
