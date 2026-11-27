@@ -84,6 +84,7 @@ LDEFENDER/
 │   │   ├── 6.1.py                   # 6.1 主程序
 │   │   ├── 6.1pro.py                # 6.1 Pro 主程序（内部 v6.1.0）
 │   │   ├── 6.2.py                   # 6.2 主程序（内部 v6.2.0）
+│   │   ├── 6.3.py                   # 6.3 主程序（内部 v6.3.0）
 │   │   └── clamav/README.md         # ClamAV 引擎放置说明
 │   └── legacy/                      # 历史版本源码
 │       ├── v1.py                    # 基础版（5 模块）
@@ -103,6 +104,7 @@ LDEFENDER/
 │
 ├── installer/                       # 打包脚本与资源
 │   ├── 6.2.iss                      # 6.2 的 Inno Setup 脚本
+│   ├── 6.3.iss                      # 6.3 的 Inno Setup 脚本
 │   └── app.ico                      # 安装包图标
 │
 ├── data/                            # 特征库与规则数据
@@ -168,7 +170,7 @@ LDEFENDER/
 | 版本 | 安装包 | 说明 |
 |------|--------|------|
 | **6.4** | `liangdun6.4setup.exe` | 最新版，含 ClamAV 引擎与病毒库 |
-| **6.3** | — | 见 Releases 页面 |
+| **6.3** | [`liangdun6.3setup.exe`](https://github.com/wemebabo57-a11y/LDEFENDER/releases/download/6.3/liangdun6.3setup.exe) | 源码见 [`src/current/6.3.py`](src/current/6.3.py) |
 | **6.2** | — | 源码见 [`src/current/6.2.py`](src/current/6.2.py) |
 
 > 仓库不包含 ClamAV 二进制：一是体积过大，二是 ClamAV 以 GPL v2 授权，请从官方渠道获取。
@@ -185,7 +187,7 @@ LDEFENDER/
 ### 1. 安装 Python 依赖
 
 ```bash
-# 现行版本（6.1 / 6.1 Pro / 6.2）
+# 现行版本（6.1 / 6.1 Pro / 6.2 / 6.3）
 pip install -r requirements.txt
 
 # 历史版本（v1 / v4 / v4_plus，CustomTkinter 时代）
@@ -205,14 +207,14 @@ pip install -r src/legacy/requirements.txt
 
 ```bash
 cd 量盾
-python 6.2.py
+python 6.3.py
 ```
 
 ### 4. 打包为 EXE
 
 ```bash
 pip install pyinstaller
-pyinstaller --onefile --windowed --name "量盾" --icon=app.ico 6.2.py
+pyinstaller --onefile --windowed --name "量盾" --icon=app.ico 6.3.py
 ```
 
 ---
@@ -232,6 +234,7 @@ pyinstaller --onefile --windowed --name "量盾" --icon=app.ico 6.2.py
 | `src/current/6.1.py` | v6.0.0 | + 中英文双语、YARA 规则编辑器、定时扫描、扫描历史（SQLite） |
 | `src/current/6.1pro.py` | v6.1.0 | 6.1 Pro：线程安全 UI 更新、生命周期与日志同步、GPU/YARA/哈希黑名单完善、PE 分析与自我保护 |
 | `src/current/6.2.py` | v6.2.0 | 6.2 正式版：并入 6.1 Pro 全部修复项，接入 iSword / iMonitor SDK |
+| `src/current/6.3.py` | v6.3.0 | 6.3 正式版：隔离箱 AES-GCM 加密 + HMAC 防篡改 + 文件 ACL 收紧，UI 语义令牌与矢量图标重构 |
 
 **技术代际分界：** `v1`/`v4`/`v4_plus` 使用 **CustomTkinter**（依赖 `customtkinter`、`pystray`、`Pillow`、`requests`）；从 `5.4` 起改为 **原生 tkinter + ClamAV 引擎**，依赖大幅减少。
 
