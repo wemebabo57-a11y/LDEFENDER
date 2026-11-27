@@ -21,7 +21,7 @@
 不想折腾代码的话，直接用安装包，两步：
 
 1. 到 [Releases](https://github.com/wemebabo57-a11y/LDEFENDER/releases) 下载安装包 —— 6.3 为 [`liangdun6.3setup.exe`](https://github.com/wemebabo57-a11y/LDEFENDER/releases/download/6.3/liangdun6.3setup.exe)，6.4 为 `liangdun6.4setup.exe`。
-2. 双击安装 → 从开始菜单打开「量盾安全」。首次启动会自动联网下载病毒库（几百 MB，视网速需几分钟），之后打开即可扫描。
+2. 双击安装 → 从开始菜单打开「量盾安全」，即可开始扫描。安装包内已带一份病毒库快照（`main.cvd` + `daily.cld` + `yara-rules.ndb`），联网后在「病毒库更新」里点一下就能升到最新。
 
 安装包里已经带了 ClamAV 引擎，装完就能用扫描、快速查杀、实时防护等功能，**不需要装 Python，也不需要手动配病毒库**。
 
